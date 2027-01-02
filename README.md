@@ -77,14 +77,16 @@ Neon Night routes the ideal stylesheet for your Obsidian build automatically via
 
 | Theme Release | Target Obsidian Version | Notes |
 | :---: | :---: | :--- |
-| **`v1.1.0`** | **Obsidian `1.16.2+` & `1.16.3` Catalyst** | Full support for both public `1.16.2` and `1.16.3+` Catalyst builds — 100% crystal-clean rebuild, 7 neon highlights, frosted Pele diagrams, and embedded Settings Community pages |
+| **`v1.1.1`** | **Obsidian `1.16.2+` & `1.16.3` Catalyst** | Full-height continuous panel & ribbon dividers (`y = 0`), strict per-button hover isolation, single-frame search inputs, and zero alpha-overlap opaque hairlines |
+| **`v1.1.0`** | **Obsidian `1.16.2+` & `1.16.3` Catalyst** | 100% crystal-clean rebuild, 7 neon highlights, frosted Pele diagrams, and embedded Settings Community pages |
 | **`v1.0.7`** | **Obsidian `1.13.4 – 1.16.1`** | Automatic fallback preserving the core Night Stone & Cognitive Neon palette on earlier builds |
 
-### What's New in `v1.1.0`
+### What's New in `v1.1.1`
 
-- **Public `1.16.2` & `1.16.3+` Catalyst Ready** — Verified across both the public `1.16.2` release and early-access `1.16.3` Catalyst builds via `minAppVersion: "1.16.2"`, delivering `v1.1.0` automatically to standard users and Catalyst supporters alike.
-- **100% Crystal-Clean Architecture** — Rewritten from scratch with zero third-party boilerplate, **zero `!important` flags**, **zero `:has()` selectors**, and **zero official `stylelint-config-obsidianmd` Scorecard warnings**.
-- **Refined Header & Settings Controls** — Non-overlapping action bars with a dedicated tactile outline exclusively on the Reading/Editing mode toggle, monolithic `.stepper` controls, calibrated **Pele** diagrams, and frost-neon `.setting-page.mod-community-page` cards.
+- **Full-Height Continuous Dividers (`y = 0`)** — Ribbon and panel dividers extend seamlessly all the way to the top edge across both native and hidden window frames without double borders or collapsed-sidebar ghost lines.
+- **Precision Per-Button Hover & Clean Outlines** — Toolbar, ribbon, and tab icons illuminate strictly when hovering the individual button under your cursor, keeping the dedicated resting outline exclusively on the **Reading / Editing View** toggle.
+- **Zero Alpha-Overlap Hairlines & Single-Frame Search** — Opaque pre-composited borders with `padding-box` clipping eliminate bright corner/T-junction stacking artifacts and remove nested border duplication inside search containers.
+- **100% Crystal-Clean `1.16.2+` & `1.16.3` Catalyst Architecture** — Zero `!important` flags, zero `:has()` selectors, and zero official `stylelint-config-obsidianmd` Scorecard warnings.
 
 ### Further Reading
 

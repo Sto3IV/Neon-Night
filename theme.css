@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NEON NIGHT — Crystal Architecture v1.1.0 (Obsidian 1.16.2+ & Catalyst)
+   NEON NIGHT — Crystal Architecture v1.1.1 (Obsidian 1.16.2+ & Catalyst)
    Author: Sto3IV (https://github.com/Sto3IV)
    License: MIT
 
@@ -43,10 +43,14 @@ body.theme-dark {
   --nn-surface-hover: #2a3140;
   --nn-surface-active: #323a4c;
 
-  /* Hairlines & Borders */
+  /* Hairlines & Borders (Opaque alpha=1.0 for zero T-junction/corner stacking) */
   --nn-border-subtle: #232936;
   --nn-border: #2e3545;
   --nn-border-strong: #414b62;
+  --nn-divider-hover: #2d5678;
+  --nn-cta-border: #3a6f9c;
+  --nn-border-cyan-hover: #336e78;
+  --nn-notice-border: #2d5a63;
 
   /* Text Hierarchy */
   --nn-fg: #c6cddb;
@@ -155,10 +159,14 @@ body.theme-light {
   --nn-surface-hover: #e5e0d6;
   --nn-surface-active: #dbd6ca;
 
-  /* Hairlines & Borders */
+  /* Hairlines & Borders (Opaque alpha=1.0 for zero T-junction/corner stacking) */
   --nn-border-subtle: #dad5ca;
   --nn-border: #c9c4b8;
   --nn-border-strong: #afa99c;
+  --nn-divider-hover: #6c9ec9;
+  --nn-cta-border: #2374b3;
+  --nn-border-cyan-hover: #6daab0;
+  --nn-notice-border: #88b4b7;
 
   /* Text Hierarchy */
   --nn-fg: #343946;
@@ -341,9 +349,23 @@ body.theme-light {
   --tag-border-color-hover: var(--nn-pink);
   --tag-border-width: 1px;
 
-  /* Dividers & Radii */
+  /* Dividers, Icons & Radii */
+  --titlebar-background: var(--nn-bg-dock);
+  --titlebar-background-focused: var(--nn-bg-dock);
+  --titlebar-border-color: var(--nn-border);
+  --status-bar-background: var(--nn-bg-dock);
+  --status-bar-border-color: var(--nn-border);
   --divider-color: var(--nn-border);
-  --divider-color-hover: var(--nn-blue);
+  --divider-color-hover: var(--nn-divider-hover);
+  --divider-width: 1px;
+  --divider-width-hover: 2px;
+  --divider-vertical-height: 100%;
+  --icon-color: var(--nn-fg-muted);
+  --icon-color-hover: var(--nn-fg-bright);
+  --icon-color-active: var(--nn-blue);
+  --icon-color-focused: var(--nn-fg-bright);
+  --icon-opacity: 0.78;
+  --icon-opacity-hover: 1;
   --radius-s: var(--nn-radius-xs);
   --radius-m: var(--nn-radius-sm);
   --radius-l: var(--nn-radius-md);
@@ -415,29 +437,70 @@ body {
   background-color: var(--nn-bg-dock);
 }
 
-.workspace-split.mod-left-split {
-  border-inline-end: 1px solid var(--nn-border);
+/* Resize Handles & Full-Height Continuous Vertical Dividers (y = 0) */
+.workspace-leaf-resize-handle {
+  background-color: transparent;
+  border-color: var(--nn-border);
+  transition: background-color var(--nn-fast), border-color var(--nn-fast);
 }
 
-.workspace-split.mod-right-split {
-  border-inline-start: 1px solid var(--nn-border);
+.workspace-leaf-resize-handle:hover {
+  background-color: var(--nn-divider-hover);
+  border-color: var(--nn-divider-hover);
+}
+
+.workspace-split.mod-primary-split > .workspace-leaf-resize-handle,
+.workspace-split.mod-secondary-split > .workspace-leaf-resize-handle,
+.workspace-split.mod-vertical > * > .workspace-leaf-resize-handle {
+  top: 0;
+  bottom: 0;
+  height: 100%;
+}
+
+/* Isolate hover highlighting strictly to the hovered button itself */
+:is(
+  .workspace-ribbon,
+  .workspace-ribbon:hover,
+  .workspace-tab-header-container,
+  .workspace-tab-header-container:hover,
+  .workspace-sidedock-vault-profile,
+  .workspace-sidedock-vault-profile:hover,
+  .nav-header,
+  .nav-header:hover,
+  .view-header,
+  .view-header:hover,
+  .titlebar,
+  .titlebar:hover
+) {
+  --icon-opacity: 0.78;
+  --icon-opacity-hover: 1;
 }
 
 .workspace-ribbon {
   background-color: var(--nn-bg-dock);
   border-inline-end: 1px solid var(--nn-border);
+  box-sizing: border-box;
+}
+
+.workspace-ribbon.mod-primary::before,
+.workspace-ribbon.mod-left::before {
+  background-color: var(--nn-bg-dock);
+  border-bottom: none;
+  border-inline-end: 1px solid var(--nn-border);
+  width: var(--ribbon-width);
+  box-sizing: border-box;
+}
+
+.workspace-ribbon .sidebar-toggle-button {
+  background-color: transparent;
+  border-bottom: none;
+  border-inline-end: none;
 }
 
 .side-dock-ribbon-action {
   color: var(--nn-fg-muted);
   border-radius: var(--nn-radius-sm);
   transition: color var(--nn-fast), background-color var(--nn-fast);
-}
-
-.side-dock-ribbon-action:hover,
-.side-dock-ribbon-action.is-active {
-  background-color: var(--nn-wash-blue);
-  color: var(--nn-blue);
 }
 
 /* Tabs */
@@ -465,12 +528,26 @@ body {
 
 .workspace-tab-header-inner-close-button {
   color: var(--nn-fg-muted);
+  opacity: 0.76;
   border-radius: var(--nn-radius-xs);
 }
 
 .workspace-tab-header-inner-close-button:hover {
   background-color: var(--nn-wash-pink);
   color: var(--nn-pink);
+  opacity: 1;
+}
+
+.workspace-tab-header:hover .workspace-tab-header-inner-close-button {
+  color: var(--nn-fg-muted);
+  opacity: 0.76;
+}
+
+.workspace-tab-header:hover .workspace-tab-header-inner-close-button:hover,
+.workspace-tab-header.is-active .workspace-tab-header-inner-close-button:hover {
+  background-color: var(--nn-wash-pink);
+  color: var(--nn-pink);
+  opacity: 1;
 }
 
 /* View Headers & Non-Overlapping Action Icon Bars */
@@ -478,6 +555,14 @@ body {
 .workspace-leaf-header {
   background-color: var(--nn-bg-dock);
   border-bottom: 1px solid var(--nn-border);
+}
+
+.mod-sidedock .nav-header:not(.mod-no-buttons) {
+  border-bottom: 1px solid var(--nn-border-subtle);
+}
+
+.mod-sidedock .workspace-sidedock-vault-profile {
+  border-top: 1px solid var(--nn-border);
 }
 
 .view-header-title,
@@ -500,10 +585,11 @@ body {
   border-bottom: none;
 }
 
-/* Status Bar & Resize Handles */
+/* Status Bar */
 .status-bar {
   background-color: var(--nn-bg-dock);
-  border-top: 1px solid var(--nn-border);
+  background-clip: padding-box;
+  border-color: var(--nn-border);
   color: var(--nn-fg-muted);
 }
 
@@ -514,15 +600,6 @@ body {
 
 .status-bar-item:hover {
   color: var(--nn-fg-bright);
-}
-
-.workspace-leaf-resize-handle {
-  background-color: transparent;
-  transition: background-color var(--nn-fast);
-}
-
-.workspace-leaf-resize-handle:hover {
-  background-color: var(--nn-wash-blue-strong);
 }
 
 /* ==========================================================================
@@ -596,21 +673,16 @@ body {
   opacity: 0.78;
 }
 
-/* Search & Results */
-.search-input-container {
+/* Search & Results (Single clean outer border, zero inner input border duplication) */
+:root body .search-input-container:not(.combobox .search-input-container, .bases-toolbar-menu-container .search-input-container) {
   background-color: var(--nn-bg-canvas);
+  background-clip: padding-box;
   border: 1px solid var(--nn-border);
   border-radius: var(--nn-radius-sm);
   transition: border-color var(--nn-fast), box-shadow var(--nn-fast);
 }
 
-.search-input-container input {
-  background-color: transparent;
-  color: var(--nn-fg-bright);
-  border: none;
-}
-
-.search-input-container:focus-within {
+:root body .search-input-container:not(.combobox .search-input-container, .bases-toolbar-menu-container .search-input-container):focus-within {
   border-color: var(--nn-cyan);
   box-shadow: var(--nn-focus-ring);
 }
@@ -843,8 +915,17 @@ body.theme-dark .cm-s-obsidian span.cm-hmd-internal-link:hover {
   color: var(--nn-cyan);
 }
 
+:root body .markdown-rendered ol > li::marker {
+  color: var(--nn-mint);
+  font-weight: 600;
+}
+
 :root body.theme-dark .markdown-rendered ul > li::marker {
   text-shadow: 0 0 8px rgb(92 225 230 / 62%), 0 0 16px rgb(92 225 230 / 32%);
+}
+
+:root body.theme-dark .markdown-rendered ol > li::marker {
+  text-shadow: 0 0 8px rgb(110 242 168 / 62%), 0 0 16px rgb(110 242 168 / 32%);
 }
 
 :root body .markdown-source-view.mod-cm6 .cm-s-obsidian span.cm-formatting-list-ul {
@@ -875,15 +956,6 @@ body.theme-dark .cm-s-obsidian span.cm-hmd-internal-link:hover {
 
 :root body.theme-dark .markdown-source-view.mod-cm6 .cm-s-obsidian .list-bullet::after {
   box-shadow: 0 0 8px rgb(92 225 230 / 65%), 0 0 15px rgb(92 225 230 / 34%);
-}
-
-:root body .markdown-rendered ol > li::marker {
-  color: var(--nn-mint);
-  font-weight: 600;
-}
-
-:root body.theme-dark .markdown-rendered ol > li::marker {
-  text-shadow: 0 0 8px rgb(110 242 168 / 62%), 0 0 16px rgb(110 242 168 / 32%);
 }
 
 :root body .markdown-source-view.mod-cm6 .cm-s-obsidian span.cm-formatting-list-ol {
@@ -1161,6 +1233,7 @@ body.theme-dark .cm-s-obsidian span.cm-hmd-internal-link:hover {
 /* Pele Diagrams Floating Zoom Pill */
 .mermaid .pele.pele-zoom {
   background-color: rgb(18 21 28 / 86%);
+  background-clip: padding-box;
   border: 1px solid var(--nn-border);
   border-radius: var(--nn-radius-sm);
   backdrop-filter: blur(6px);
@@ -1175,7 +1248,7 @@ body.theme-light .mermaid .pele.pele-zoom {
    11. BUTTONS, ICON CONTROLS, STEPPERS, INPUTS, TOGGLES & CHECKBOXES
    ========================================================================== */
 
-/* A. Icon Buttons (.clickable-icon, .view-action, etc.) — Zero Border Collision */
+/* A. Icon Buttons (.clickable-icon, .view-action, etc.) — Zero Border Collision & Per-Button Hover */
 :root body :is(.clickable-icon, .view-action, .nav-action-button) {
   background-color: transparent;
   border: none;
@@ -1185,10 +1258,9 @@ body.theme-light .mermaid .pele.pele-zoom {
   transition: background-color var(--nn-fast), border-color var(--nn-fast), color var(--nn-fast), box-shadow var(--nn-fast);
 }
 
-:root body :is(.clickable-icon, .view-action, .nav-action-button):hover {
+:root body :is(.clickable-icon:not([aria-disabled="true"], .date-picker-nav, .iconic-grip, .metadata-property-value .clickable-icon), .view-action:not([aria-disabled="true"]), .nav-action-button:not([aria-disabled="true"])):hover {
   background-color: var(--nn-wash-blue);
   color: var(--nn-fg-bright);
-  box-shadow: inset 0 0 0 1px rgb(110 200 255 / 26%);
 }
 
 :root body :is(.clickable-icon, .view-action, .nav-action-button).is-active {
@@ -1196,8 +1268,15 @@ body.theme-light .mermaid .pele.pele-zoom {
   color: var(--nn-blue);
 }
 
+:root body :is(.side-dock-ribbon-action, .workspace-ribbon .sidebar-toggle-button .clickable-icon):hover,
+:root body .side-dock-ribbon-action.is-active {
+  background-color: var(--nn-wash-blue);
+  color: var(--nn-blue);
+}
+
 /* Dedicated outline strictly for the Reading / Editing View mode toggle button */
 :root body .view-header .view-actions .view-action.mod-view-mode {
+  background-clip: padding-box;
   border: 1px solid var(--nn-border-strong);
 }
 
@@ -1213,6 +1292,7 @@ body.theme-light .mermaid .pele.pele-zoom {
 :root body input[type="button"]:not(.mod-cta),
 :root body input[type="reset"]:not(.mod-cta) {
   background-color: var(--nn-surface-raised);
+  background-clip: padding-box;
   color: var(--nn-fg);
   border: 1px solid var(--nn-border);
   border-radius: var(--nn-radius-sm);
@@ -1231,8 +1311,9 @@ body.theme-light .mermaid .pele.pele-zoom {
 /* C. Primary Call-to-Action Buttons */
 :root body :is(button.mod-cta, input[type="submit"].mod-cta) {
   background-color: rgb(110 200 255 / 16%);
+  background-clip: padding-box;
   color: var(--nn-blue);
-  border: 1px solid rgb(110 200 255 / 48%);
+  border: 1px solid var(--nn-cta-border);
   border-radius: var(--nn-radius-sm);
   font-weight: 600;
   transition: background-color var(--nn-fast), border-color var(--nn-fast), color var(--nn-fast), box-shadow var(--nn-fast);
@@ -1241,7 +1322,7 @@ body.theme-light .mermaid .pele.pele-zoom {
 :root body.theme-light :is(button.mod-cta, input[type="submit"].mod-cta) {
   background-color: var(--nn-blue);
   color: #fff;
-  border-color: var(--nn-blue);
+  border-color: var(--nn-cta-border);
 }
 
 :root body :is(button.mod-cta, input[type="submit"].mod-cta):hover {
@@ -1259,6 +1340,7 @@ body.theme-light .mermaid .pele.pele-zoom {
 /* D. Monolithic Segmented Stepper (Obsidian 1.16+ Font Size `-` / `+`) */
 :root body .stepper {
   overflow: hidden;
+  background-clip: padding-box;
   border-radius: var(--nn-radius-sm);
   border: 1px solid var(--nn-border);
   background-color: var(--nn-surface-raised);
@@ -1287,24 +1369,33 @@ body.theme-light .mermaid .pele.pele-zoom {
   background-color: var(--nn-border);
 }
 
-/* E. Inputs & Dropdown Selects (Clean 28px arrow clearance without !important) */
-:root body :is(input[type="text"], input[type="search"], input[type="password"], input[type="email"], input[type="number"], textarea) {
+/* E. Inputs & Dropdown Selects (Clean 28px arrow clearance without !important or search double-border) */
+:root body :is(input[type="text"], input[type="search"]:not(.search-input-container input), input[type="password"], input[type="email"], input[type="number"], textarea) {
   background-color: var(--nn-surface-raised);
+  background-clip: padding-box;
   color: var(--nn-fg-bright);
   border: 1px solid var(--nn-border);
   border-radius: var(--nn-radius-sm);
   transition: border-color var(--nn-fast), background-color var(--nn-fast), box-shadow var(--nn-fast);
 }
 
-:root body :is(input[type="text"], input[type="search"], input[type="password"], input[type="email"], input[type="number"], textarea):focus {
+:root body :is(input[type="text"], input[type="search"]:not(.search-input-container input), input[type="password"], input[type="email"], input[type="number"], textarea):focus {
   background-color: var(--nn-surface-hover);
   border-color: var(--nn-cyan);
   box-shadow: var(--nn-focus-ring);
   outline: none;
 }
 
+:root body .search-input-container input {
+  background-color: transparent;
+  color: var(--nn-fg-bright);
+  border: none;
+  box-shadow: none;
+}
+
 :root body :is(select, .dropdown) {
   background-color: var(--nn-surface-raised);
+  background-clip: padding-box;
   color: var(--nn-fg-bright);
   border: 1px solid var(--nn-border);
   border-radius: var(--nn-radius-sm);
@@ -1399,6 +1490,7 @@ body.theme-dark :is(input[type="checkbox"]:checked, .task-list-item-checkbox:che
 /* Obsidian 1.16.2+ Embedded Settings Community Pages (.setting-page.mod-community-page) */
 :root body :is(.setting-page.mod-community-page .community-item, .community-item) {
   background-color: var(--nn-surface);
+  background-clip: padding-box;
   border: 1px solid var(--nn-border);
   border-radius: var(--nn-radius-md);
   transition: border-color var(--nn-fast), background-color var(--nn-fast), box-shadow var(--nn-fast);
@@ -1406,7 +1498,7 @@ body.theme-dark :is(input[type="checkbox"]:checked, .task-list-item-checkbox:che
 
 :root body :is(.setting-page.mod-community-page .community-item, .community-item):hover {
   background-color: var(--nn-surface-raised);
-  border-color: rgb(92 225 230 / 45%);
+  border-color: var(--nn-border-cyan-hover);
 }
 
 :root body :is(.setting-page.mod-community-page .community-item.is-selected, .community-item.is-selected) {
@@ -1457,8 +1549,9 @@ body.theme-light .tooltip.iconic-search-tooltip::first-line {
 
 :root body .notice:not(.mod-native) {
   background-color: var(--nn-surface-raised);
+  background-clip: padding-box;
   color: var(--nn-fg-bright);
-  border: 1px solid rgb(92 225 230 / 32%);
+  border: 1px solid var(--nn-notice-border);
   border-radius: var(--nn-radius-md);
   box-shadow: var(--nn-shadow-modal);
 }
@@ -1499,9 +1592,9 @@ body.theme-light .tooltip.iconic-search-tooltip::first-line {
     padding: var(--nn-space-2);
   }
 
-  .workspace-split.mod-left-split,
-  .workspace-split.mod-right-split,
-  .workspace-ribbon {
+  .workspace-ribbon,
+  .workspace-ribbon.mod-primary::before,
+  .workspace-ribbon.mod-left::before {
     border: none;
   }
 
